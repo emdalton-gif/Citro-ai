@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var c=null;
+  try{c=JSON.parse(localStorage.getItem('ra_cc'));}catch(e){}var eea=true;try{eea=((Intl.DateTimeFormat().resolvedOptions().timeZone)||'').indexOf('Europe/')===0;}catch(e){}
+  gtag('consent','default',{
+    analytics_storage: (c?!!c.a:!eea)?'granted':'denied',
+    ad_storage:        (c?!!c.m:!eea)?'granted':'denied',
+    ad_user_data:      (c?!!c.m:!eea)?'granted':'denied',
+    ad_personalization:(c?!!c.m:!eea)?'granted':'denied',
+    wait_for_update: 500
+  });
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9LYVMPB7R3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9LYVMPB7R3');gtag('config','AW-18148918651');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Visibility Reports for Agencies: Audit 10 Client Brands for $299 | Citro</title>
+  <meta name="description" content="Citro gives agencies an AI visibility audit and 90-day plan for up to 10 client brands on ChatGPT, Perplexity, Gemini, Claude and Grok for $299 a month. First 10 partner agencies get 30 days free." />
+  <link rel="canonical" href="https://getcitro.ai/ai-visibility-for-agencies.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:          #F7FBFC;
+      --ink:         #07202B;
+      --ink-2:       #123545;
+      --mid:         #48626E;
+      --quiet:       #54707C;
+      --border:      rgba(7,32,43,0.08);
+      --accent:      #00BDE7;
+      --accent-d:    #026F8B;
+      --green:       #026F8B;
+      --green-bg:    rgba(2,111,139,0.08);
+      --sans:        'Inter', system-ui, sans-serif;
+      --display:     'Archivo', 'Inter', system-ui, sans-serif;
+      --on-accent:   #04222E;
+      --accent-soft: #8FE3F6;
+      --accent-d2:   #026F8B;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--display); letter-spacing: -0.025em; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,250,250,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-logo-root { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.3px; }
+    .nav-logo-ace  { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; }
+    .nav-logo-citro { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; }
+    .nav-cta { background: var(--ink); color: #fff; padding: 9px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: -0.1px; }
+    .nav-cta:hover { background: var(--ink-2); }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-d2); margin-bottom: 16px; }
+    h1 { font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 20px; }
+    .intro { font-size: 17px; color: var(--mid); line-height: 1.75; max-width: 640px; margin-bottom: 56px; }
+
+    /* SUMMARY CARDS */
+    .summary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 56px; }
+    .summary-card { border: 1px solid var(--border); border-radius: 14px; padding: 28px; background: #fff; }
+    .summary-card.winner { border-color: rgba(0,189,231,0.3); background: rgba(0,189,231,0.03); }
+    .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); margin-bottom: 10px; }
+    .card-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px; }
+    .card-tagline { font-size: 14px; color: var(--mid); line-height: 1.55; margin-bottom: 16px; }
+    .card-price { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .card-price span { font-size: 14px; font-weight: 400; color: var(--mid); }
+    .winner-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,189,231,0.1); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
+
+    /* COMPARISON TABLE */
+    h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .table-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 56px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { padding: 16px 20px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); background: #F2F8FA; border-bottom: 1px solid var(--border); }
+    thead th:not(:first-child) { text-align: center; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 14px 20px; font-size: 14px; color: var(--ink); vertical-align: middle; }
+    tbody td:first-child { font-weight: 500; color: var(--mid); }
+    tbody td:not(:first-child) { text-align: center; }
+    .check { color: var(--green); font-size: 18px; font-weight: 700; }
+    .cross { color: #E8452A; font-size: 18px; }
+    .neutral { color: var(--mid); font-size: 13px; }
+    .highlight-col { background: rgba(0,189,231,0.03); }
+
+    /* NARRATIVE SECTIONS */
+    .section { margin-bottom: 56px; }
+    .section h2 { margin-bottom: 16px; }
+    .section p { font-size: 15px; color: var(--mid); line-height: 1.75; margin-bottom: 12px; }
+    .section p strong { color: var(--ink); }
+
+    /* VERDICT */
+    .verdict { background: var(--ink); border-radius: 16px; padding: 40px; margin-bottom: 56px; }
+    .verdict h2 { color: #fff; margin-bottom: 16px; }
+    .verdict p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 20px; }
+    .verdict-cta { display: inline-block; background:var(--accent);color:#04222E; padding: 14px 28px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; letter-spacing: -0.1px; }
+    .verdict-cta:hover { background: var(--accent-d); }
+    .verdict-note { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .faq-a { font-size: 14px; color: var(--mid); line-height: 1.7; }
+
+    footer { text-align: center; padding: 40px 24px; font-size: 13px; color: var(--quiet); border-top: 1px solid var(--border); }
+    footer a { color: var(--quiet); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .summary-row { grid-template-columns: 1fr; }
+      .page { padding: 48px 20px 72px; }
+    }
+    /* dark ink on any surface filled with the accent */
+    .verdict-cta, .verdict-cta * { color: #04222E; }
+    /* --- contrast corrections ------------------------------------------- */
+    /* accent-coloured links sit on light grounds; use the darker accent */
+    .diff-intro a, .signin-link a, .new-link a, .rp-cta-row a,
+    .article-wrap a, .lead a, .body-copy a { color: var(--accent-d2); }
+    /* anything FILLED with the accent takes dark ink, children included */
+    .cta-block, .cta-block *, .hero-cta, .hero-cta *, .btn-primary, .btn-primary *,
+    .btn, .btn *, .stepnum, .stepnum *, .step-num, .step-num *,
+    .verdict-cta, .verdict-cta *, .ra-btn-accept, .ra-save-btn { color: #04222E; }
+    /* the deficit glyph was a shade light against white */
+    .cross { color: #C63A22; }
+    /* --- final contrast pass --------------------------------------------- */
+    /* element selectors inside an accent-filled block out-specify ".block *" */
+    .cta-block h2, .cta-block h3, .cta-block h4, .cta-block p, .cta-block a,
+    .hero-cta h3, .hero-cta p { color: #04222E; }
+    /* small accent labels that the first sweep missed */
+    .card-eyebrow, .gi-n, .unlock-note, .stat-cap { color: var(--accent-d2); }
+    /* deficit figures need to clear 3:1 against white */
+    .rp-score-pct, .rp-hbar-name, .rp-comp-you { color: #E8452A; }
+    /* the cookie banner sits on a dark ground; its muted text needs to be light */
+    .ra-btn-reject, #ra-cb .ra-cb-text, #ra-cb small, #ra-modal .ra-muted { color: #B9D2DB; }
+    .rp-brand-tag { color: var(--accent-d2); }
+
+
+
+
+  </style>
+  <style>
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { min-width: 640px; }
+  tbody td:not(:first-child) { text-align: left; }
+  thead th:not(:first-child) { text-align: left; }
+  .price-note { font-size: 13px; color: var(--quiet); margin: -40px 0 56px; }
+  .section ul { margin: 0 0 12px 20px; }
+  .section li { font-size: 15px; color: var(--mid); line-height: 1.7; margin-bottom: 8px; }
+  .section a, .faq-a a, .intro a { color: var(--accent-d2); }
+  .steps { counter-reset: s; list-style: none; margin: 0 0 12px 0 !important; }
+  .steps li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .nav-logo img { display: block; }
+  .section h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }
+  @media (max-width: 600px) { nav { padding: 0 16px; } .page { padding: 40px 16px 72px; } .verdict { padding: 28px 20px; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://getcitro.ai/ai-visibility-for-agencies.html#page",
+      "url": "https://getcitro.ai/ai-visibility-for-agencies.html",
+      "name": "AI visibility reports for agencies",
+      "description": "An AI visibility audit and 90-day plan for up to 10 client brands, for $299 a month.",
+      "about": {
+        "@id": "https://getcitro.ai/#citro"
+      },
+      "publisher": {
+        "@id": "https://getcitro.ai/#organization"
+      },
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://getcitro.ai/ai-visibility-for-agencies.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many client brands does the agency plan cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Citro Enterprise covers up to 10 companies, brands or websites for $299 a month, with unlimited runs on each and a cross-brand dashboard. For more than 10, book a call and we will set up a larger plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I put my agency's branding on the reports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Reports carry Citro branding today and export cleanly to PDF. White-label reports are on the roadmap, and partner agencies will get them first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use Citro to win new clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run the free check on a prospect's site before the first call. It shows which competitors ChatGPT and Gemini recommend instead of them, which is a concrete opening for an AEO conversation. Once they sign, add them as a brand and run the full audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the partner offer include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The first 10 agencies accepted as partners get 30 days of Citro Enterprise free, so you can run real audits for your own clients before paying. After that it is $299 a month, cancel anytime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI assistants does Citro test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every run asks ChatGPT, Perplexity, Google Gemini, Claude and Grok, live with web search, so answers reflect what each assistant finds today. You can target specific cities or up to five markets per brand."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="/citro-logo-dark.png" alt="Citro" height="32"></a>
+  <a href="https://calendly.com/eric-rootpartners/30min" class="nav-cta" target="_blank" rel="noopener">Book a partner call</a>
+</nav>
+
+<div class="page">
+  <div class="eyebrow">For agencies</div>
+  <h1>AI visibility reports your agency can sell</h1>
+  <p class="intro">Your clients are starting to ask why ChatGPT recommends their competitors. Citro answers that for up to 10 client brands at once. Each audit asks ChatGPT, Perplexity, Gemini, Claude and Grok the questions their buyers ask, shows who gets named instead, which sites those answers read, and builds a 90-day plan you can deliver. It costs $299 a month, about $30 per client brand.</p>
+
+  <div class="summary-row">
+    <div class="summary-card winner">
+      <div class="winner-badge">Partner offer</div>
+      <div class="card-label">First 10 agencies</div>
+      <div class="card-name">30 days free</div>
+      <div class="card-tagline">Run real audits for your own clients for 30 days before you pay. Then $299 a month, cancel anytime.</div>
+      <div class="card-price">$0 <span>/ first 30 days</span></div>
+    </div>
+    <div class="summary-card">
+      <div class="card-label">Citro Enterprise</div>
+      <div class="card-name">10 client brands</div>
+      <div class="card-tagline">Unlimited runs on every brand, 5 AI assistants, cross-brand dashboard, score history per brand, priority support.</div>
+      <div class="card-price">$299 <span>/month, billed monthly</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>What you get for each client</h2>
+    <ul>
+      <li><strong>The questions their buyers ask.</strong> Buyer personas built from the client's site and market, with questions you can edit and save as versions.</li>
+      <li><strong>Live answers from five assistants.</strong> ChatGPT, Perplexity, Gemini, Claude and Grok, all with web search on, targeted to a city, a state, or up to five markets.</li>
+      <li><strong>Who wins instead, and why.</strong> The competitors named in each answer and the sites each assistant relied on.</li>
+      <li><strong>A site check.</strong> AI crawler access, llms.txt, sitemap, schema markup and key page types.</li>
+      <li><strong>A 90-day plan.</strong> Prioritized actions checked against the client's live site, ready to turn into a scope of work.</li>
+      <li><strong>Proof over time.</strong> A Citro Score and history for each brand, so you can show the change after the work ships.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>How agencies use it</h2>
+    <ol class="steps">
+      <li><strong>Open the conversation.</strong> Run the <a href="/free-check.html">free check</a> on a prospect before the first call. Showing them who ChatGPT recommends instead of them starts an AEO conversation on facts.</li>
+      <li><strong>Sell the audit.</strong> Run the full Citro audit and walk the client through it. The 90-day plan becomes your proposal.</li>
+      <li><strong>Deliver and re-run.</strong> Ship the fixes, then re-run to show the score move. Monthly re-runs turn a project into a retainer.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>What Citro doesn't do yet</h2>
+    <ul>
+      <li><strong>White-label branding.</strong> Reports carry Citro branding today. White-label is on the roadmap, and partners get it first.</li>
+      <li><strong>Daily scheduled tracking.</strong> Citro runs on demand, as often as you like. If a client needs a daily chart, pair it with a tracker.</li>
+      <li><strong>Google AI Overviews and Copilot.</strong> Not covered yet.</li>
+    </ul>
+  </div>
+
+  <div class="verdict">
+    <h2>Become one of the first 10 partner agencies</h2>
+    <p>Book 30 minutes with us. We'll set up your Enterprise account with 30 days free, run your first client audit together, and talk about referral terms for clients you send our way.</p>
+    <a href="https://calendly.com/eric-rootpartners/30min" class="verdict-cta" target="_blank" rel="noopener">Book a partner call</a>
+    <div class="verdict-note">Ready now? <a href="/enterprise.html" style="color:#8FE3F6;">Start Enterprise for $299 a month</a>.</div>
+  </div>
+
+  <h2>Common questions</h2>
+  <div style="margin-bottom: 56px;">
+    <div class="faq-item">
+      <div class="faq-q">How many client brands does the agency plan cover?</div>
+      <div class="faq-a">Citro Enterprise covers up to 10 companies, brands or websites for $299 a month, with unlimited runs on each and a cross-brand dashboard. For more than 10, book a call and we will set up a larger plan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I put my agency's branding on the reports?</div>
+      <div class="faq-a">Not yet. Reports carry Citro branding today and export cleanly to PDF. White-label reports are on the roadmap, and partner agencies will get them first.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I use Citro to win new clients?</div>
+      <div class="faq-a">Run the free check on a prospect's site before the first call. It shows which competitors ChatGPT and Gemini recommend instead of them, which is a concrete opening for an AEO conversation. Once they sign, add them as a brand and run the full audit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What does the partner offer include?</div>
+      <div class="faq-a">The first 10 agencies accepted as partners get 30 days of Citro Enterprise free, so you can run real audits for your own clients before paying. After that it is $299 a month, cancel anytime.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Which AI assistants does Citro test?</div>
+      <div class="faq-a">Every run asks ChatGPT, Perplexity, Google Gemini, Claude and Grok, live with web search, so answers reflect what each assistant finds today. You can target specific cities or up to five markets per brand.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 RootPartners LLC &nbsp;·&nbsp; <a href="/">Home</a> &nbsp;·&nbsp; <a href="/plans.html">Pricing</a> &nbsp;·&nbsp; <a href="/ai-visibility-for-agencies.html">For agencies</a> &nbsp;·&nbsp; <a href="/ai-visibility-audit.html">AI visibility audit</a> &nbsp;·&nbsp; <a href="/ai-search-visibility.html">AI visibility tools compared</a> &nbsp;·&nbsp; <a href="/profound-alternatives.html">Profound alternatives</a> &nbsp;·&nbsp; <a href="/peec-ai-alternatives.html">Peec AI alternatives</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a></p>
+</footer>
+
+</body>
+</html>
