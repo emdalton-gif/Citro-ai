@@ -37,6 +37,8 @@
   <h1>Free-check leads</h1>
   <p class="sub">Everyone who finished a free check, newest first. Kept for 90 days.</p>
   <div id="notify"></div>
+  <div class="note" id="apps"><strong>Founding partner applications</strong><div id="apps-body" class="sub" style="margin-top:10px">Loading…</div></div>
+  <details class="note" id="usage"><summary><strong>AI usage, last 14 days</strong> (calls, tokens in and out, web searches, by provider)</summary><div id="usage-body" class="sub" style="margin-top:10px">Loading…</div></details>
   <div class="note" id="fu">
     <strong>Follow-up emails.</strong> Everyone who finishes a free check gets the results email, then four follow-ups on days 2, 5, 9 and 14. The series stops if they unsubscribe or become a customer.
     <div class="bar" style="margin:12px 0 0">
@@ -98,6 +100,26 @@
       return r.json();
     }).then(function (d) {
       data = { leads: d.leads || [], queued: d.queued || [], nurture: d.nurture || {} };
+      (function (apps) {
+        var el = document.getElementById('apps-body');
+        if (!apps || !apps.length) { el.textContent = 'None yet. Applications from getcitro.ai/agencies.html appear here.'; return; }
+        el.innerHTML = '<table><thead><tr><th>When</th><th>Name</th><th>Agency</th><th>Clients</th><th>Industries</th><th>First use</th></tr></thead><tbody>' + apps.map(function (a) {
+          return '<tr><td>' + esc(when(a.ts)) + '</td><td><a href="mailto:' + esc(a.email) + '">' + esc(a.name) + '</a></td><td><a href="https://' + esc(a.website) + '" target="_blank" rel="noopener">' + esc(a.agency) + '</a></td><td>' + esc(a.clients) + '</td><td>' + esc(a.niche) + '</td><td>' + esc(a.notes) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      })(d.apps);
+      (function (u) {
+        var provs = ['openai', 'gemini', 'anthropic', 'perplexity', 'xai'];
+        var rows = (u || []).filter(function (r) { return Object.keys(r).length > 1; });
+        if (!rows.length) { document.getElementById('usage-body').textContent = 'No usage recorded yet. It starts with the next check after this deploy.'; return; }
+        var h = '<table><thead><tr><th>Day</th>' + provs.map(function (p) { return '<th>' + p + '</th>'; }).join('') + '</tr></thead><tbody>';
+        rows.forEach(function (r) {
+          h += '<tr><td>' + esc(r.day) + '</td>' + provs.map(function (p) {
+            var c = r[p + ':calls'] || 0; if (!c) return '<td></td>';
+            return '<td>' + c + ' calls<br><span class="sub">' + (r[p + ':in'] || 0).toLocaleString() + ' in · ' + (r[p + ':out'] || 0).toLocaleString() + ' out · ' + (r[p + ':search'] || 0) + ' searches</span></td>';
+          }).join('') + '</tr>';
+        });
+        document.getElementById('usage-body').innerHTML = h + '</tbody></table>';
+      })(d.usage);
       var n = d.notify || {}, f = d.followups || {};
       document.getElementById('notify').innerHTML = ((n.resend && n.to) ? '' : '<div class="note warn">Lead alert emails are off: ' + (!n.resend ? 'RESEND_API_KEY ' : '') + (!n.to ? 'LEAD_NOTIFY_EMAIL ' : '') + 'is not set in Vercel.</div>')
         + (f.postalAddress ? '' : '<div class="note warn">Follow-up emails are paused: add NURTURE_POSTAL_ADDRESS (your business mailing address) in Vercel. The law requires it in marketing emails.</div>');

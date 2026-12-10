@@ -83,6 +83,7 @@ async function claude(prompt, maxTokens) {
         try {
           const j = JSON.parse(d);
           if (res.statusCode !== 200) return reject(new Error(`Anthropic ${res.statusCode}`));
+          require('./_lib/usage').record('api.anthropic.com', j);
           resolve((j.content || []).map(b => b.text || '').join(''));
         } catch (e) { reject(e); }
       });

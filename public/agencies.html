@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var c=null;
+  try{c=JSON.parse(localStorage.getItem('ra_cc'));}catch(e){}var eea=true;try{eea=((Intl.DateTimeFormat().resolvedOptions().timeZone)||'').indexOf('Europe/')===0;}catch(e){}
+  gtag('consent','default',{
+    analytics_storage: (c?!!c.a:!eea)?'granted':'denied',
+    ad_storage:        (c?!!c.m:!eea)?'granted':'denied',
+    ad_user_data:      (c?!!c.m:!eea)?'granted':'denied',
+    ad_personalization:(c?!!c.m:!eea)?'granted':'denied',
+    wait_for_update: 500
+  });
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9LYVMPB7R3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9LYVMPB7R3');gtag('config','AW-18148918651');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citro for Agencies: AI Visibility Reports in Your Brand | Citro</title>
+  <meta name="description" content="Show any local business who ChatGPT, Gemini and other AI assistants recommend instead of them, in your agency’s brand. Prospect reports, an embeddable check and monthly client proof." />
+  <link rel="canonical" href="https://getcitro.ai/agencies.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:          #F7FBFC;
+      --ink:         #07202B;
+      --ink-2:       #123545;
+      --mid:         #48626E;
+      --quiet:       #54707C;
+      --border:      rgba(7,32,43,0.08);
+      --accent:      #00BDE7;
+      --accent-d:    #026F8B;
+      --green:       #026F8B;
+      --green-bg:    rgba(2,111,139,0.08);
+      --sans:        'Inter', system-ui, sans-serif;
+      --display:     'Archivo', 'Inter', system-ui, sans-serif;
+      --on-accent:   #04222E;
+      --accent-soft: #8FE3F6;
+      --accent-d2:   #026F8B;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--display); letter-spacing: -0.025em; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,250,250,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-logo-root { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.3px; }
+    .nav-logo-ace  { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; }
+    .nav-logo-citro { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; }
+    .nav-cta { background: var(--ink); color: #fff; padding: 9px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: -0.1px; }
+    .nav-cta:hover { background: var(--ink-2); }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-d2); margin-bottom: 16px; }
+    h1 { font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 20px; }
+    .intro { font-size: 17px; color: var(--mid); line-height: 1.75; max-width: 640px; margin-bottom: 56px; }
+
+    /* SUMMARY CARDS */
+    .summary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 56px; }
+    .summary-card { border: 1px solid var(--border); border-radius: 14px; padding: 28px; background: #fff; }
+    .summary-card.winner { border-color: rgba(0,189,231,0.3); background: rgba(0,189,231,0.03); }
+    .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); margin-bottom: 10px; }
+    .card-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px; }
+    .card-tagline { font-size: 14px; color: var(--mid); line-height: 1.55; margin-bottom: 16px; }
+    .card-price { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .card-price span { font-size: 14px; font-weight: 400; color: var(--mid); }
+    .winner-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,189,231,0.1); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
+
+    /* COMPARISON TABLE */
+    h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .table-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 56px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { padding: 16px 20px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); background: #F2F8FA; border-bottom: 1px solid var(--border); }
+    thead th:not(:first-child) { text-align: center; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 14px 20px; font-size: 14px; color: var(--ink); vertical-align: middle; }
+    tbody td:first-child { font-weight: 500; color: var(--mid); }
+    tbody td:not(:first-child) { text-align: center; }
+    .check { color: var(--green); font-size: 18px; font-weight: 700; }
+    .cross { color: #E8452A; font-size: 18px; }
+    .neutral { color: var(--mid); font-size: 13px; }
+    .highlight-col { background: rgba(0,189,231,0.03); }
+
+    /* NARRATIVE SECTIONS */
+    .section { margin-bottom: 56px; }
+    .section h2 { margin-bottom: 16px; }
+    .section p { font-size: 15px; color: var(--mid); line-height: 1.75; margin-bottom: 12px; }
+    .section p strong { color: var(--ink); }
+
+    /* VERDICT */
+    .verdict { background: var(--ink); border-radius: 16px; padding: 40px; margin-bottom: 56px; }
+    .verdict h2 { color: #fff; margin-bottom: 16px; }
+    .verdict p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 20px; }
+    .verdict-cta { display: inline-block; background:var(--accent);color:#04222E; padding: 14px 28px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; letter-spacing: -0.1px; }
+    .verdict-cta:hover { background: var(--accent-d); }
+    .verdict-note { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .faq-a { font-size: 14px; color: var(--mid); line-height: 1.7; }
+
+    footer { text-align: center; padding: 40px 24px; font-size: 13px; color: var(--quiet); border-top: 1px solid var(--border); }
+    footer a { color: var(--quiet); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .summary-row { grid-template-columns: 1fr; }
+      .page { padding: 48px 20px 72px; }
+    }
+    /* dark ink on any surface filled with the accent */
+    .verdict-cta, .verdict-cta * { color: #04222E; }
+    /* --- contrast corrections ------------------------------------------- */
+    /* accent-coloured links sit on light grounds; use the darker accent */
+    .diff-intro a, .signin-link a, .new-link a, .rp-cta-row a,
+    .article-wrap a, .lead a, .body-copy a { color: var(--accent-d2); }
+    /* anything FILLED with the accent takes dark ink, children included */
+    .cta-block, .cta-block *, .hero-cta, .hero-cta *, .btn-primary, .btn-primary *,
+    .btn, .btn *, .stepnum, .stepnum *, .step-num, .step-num *,
+    .verdict-cta, .verdict-cta *, .ra-btn-accept, .ra-save-btn { color: #04222E; }
+    /* the deficit glyph was a shade light against white */
+    .cross { color: #C63A22; }
+    /* --- final contrast pass --------------------------------------------- */
+    /* element selectors inside an accent-filled block out-specify ".block *" */
+    .cta-block h2, .cta-block h3, .cta-block h4, .cta-block p, .cta-block a,
+    .hero-cta h3, .hero-cta p { color: #04222E; }
+    /* small accent labels that the first sweep missed */
+    .card-eyebrow, .gi-n, .unlock-note, .stat-cap { color: var(--accent-d2); }
+    /* deficit figures need to clear 3:1 against white */
+    .rp-score-pct, .rp-hbar-name, .rp-comp-you { color: #E8452A; }
+    /* the cookie banner sits on a dark ground; its muted text needs to be light */
+    .ra-btn-reject, #ra-cb .ra-cb-text, #ra-cb small, #ra-modal .ra-muted { color: #B9D2DB; }
+    .rp-brand-tag { color: var(--accent-d2); }
+
+
+
+
+  </style>
+  <style>
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { min-width: 640px; }
+  tbody td:not(:first-child) { text-align: left; }
+  thead th:not(:first-child) { text-align: left; }
+  .price-note { font-size: 13px; color: var(--quiet); margin: -40px 0 56px; }
+  .section ul { margin: 0 0 12px 20px; }
+  .section li { font-size: 15px; color: var(--mid); line-height: 1.7; margin-bottom: 8px; }
+  .section a, .faq-a a, .intro a { color: var(--accent-d2); }
+  .steps { counter-reset: s; list-style: none; margin: 0 0 12px 0 !important; }
+  .steps li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .nav-logo img { display: block; }
+  .section h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }
+  @media (max-width: 600px) { nav { padding: 0 16px; } .page { padding: 40px 16px 72px; } .verdict { padding: 28px 20px; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://getcitro.ai/agencies.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it white-label?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Agency Pro and Agency Scale, yes: reports carry your logo, colors and contact details, with no Citro branding. On the Agency plan they carry your logo with a small \"Powered by Citro\" line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with GoHighLevel, WordPress or Webflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The embeddable check is one line of code, so it works anywhere you can paste HTML, including HighLevel funnels, WordPress and Webflow. Leads arrive by email, in your Citro dashboard and through a webhook you can send to your CRM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from the AI visibility in BrightLocal or HighLevel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Those track a set of prompts over time. Citro is built for the sales conversation and the monthly report: it asks the questions a customer in that trade and city would ask, live on ChatGPT, Perplexity, Gemini, Claude and Grok, and shows who was named instead and which sites each answer read, with a 90-day plan you can turn into a proposal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a founding partner commit to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Using Citro with real prospects or clients, a 20-minute feedback call each month for the first three months, and, if it works for you, a short case study. In return you get your first 30 days free, then Agency Pro for $149 a month, locked for 12 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you pay referral commission?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Partner agencies earn 20% of what any customer they refer pays, for as long as that customer stays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is behind Citro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Citro is built by RootPartners, a go-to-market consultancy for AI-driven buying. The founder, Eric Dalton, reads every application."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  .ag-hero { margin-bottom: 40px; }
+  .ag-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; align-items: center; }
+  .ag-ctas a.secondary { color: var(--accent-d2); font-weight: 600; text-decoration: none; }
+  .jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 8px; }
+  .job { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: #fff; }
+  .job .n { font-size: 12px; font-weight: 700; color: var(--accent-d2); letter-spacing: .04em; text-transform: uppercase; }
+  .job h3 { margin: 6px 0 8px; font-size: 17px; }
+  .job p { margin: 0; font-size: 14.5px; color: var(--mid); line-height: 1.6; }
+  .sample { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; margin: 12px 0 8px; }
+  .sample-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #0E2A47; color: #fff; }
+  .sample-top .brand { font-weight: 700; letter-spacing: .01em; }
+  .sample-top .tag { font-size: 12px; opacity: .8; }
+  .sample-body { padding: 18px; }
+  .sample-body .h { font-size: 17px; font-weight: 700; margin: 0 0 4px; color: var(--ink); }
+  .sample-body .s { font-size: 13.5px; color: var(--quiet); margin: 0 0 14px; }
+  .bars { display: grid; gap: 8px; }
+  .bar { display: grid; grid-template-columns: 170px 1fr 28px; gap: 10px; align-items: center; font-size: 13.5px; }
+  .bar .track { height: 10px; background: rgba(7,32,43,0.06); border-radius: 6px; overflow: hidden; }
+  .bar .fill { height: 100%; background: #0E2A47; border-radius: 6px; }
+  .bar.you .fill { background: #D64545; }
+  .bar.you { font-weight: 700; }
+  .sample-note { font-size: 12.5px; color: var(--quiet); padding: 10px 18px; border-top: 1px solid var(--border); background: var(--bg); }
+  .avail { list-style: none; padding: 0; margin: 10px 0; }
+  .avail li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--mid); }
+  .avail li strong { color: var(--ink); display: inline-block; min-width: 150px; }
+  .apply { border: 1px solid var(--border); border-radius: 14px; background: #fff; padding: 24px; margin: 16px 0 48px; }
+  .apply .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .apply label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 12px 0 6px; }
+  .apply input, .apply select, .apply textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid rgba(7,32,43,0.18); border-radius: 8px; background: #fff; color: var(--ink); }
+  .apply textarea { min-height: 84px; }
+  .apply button { margin-top: 18px; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 13px 24px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .apply button[disabled] { opacity: .6; cursor: default; }
+  .apply .fine { font-size: 12.5px; color: var(--quiet); margin-top: 10px; }
+  .apply .err { color: #B42318; font-size: 14px; margin-top: 10px; }
+  .apply .ok { font-size: 16px; color: var(--ink); line-height: 1.6; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 720px) { .jobs { grid-template-columns: 1fr; } .apply .row { grid-template-columns: 1fr; } .bar { grid-template-columns: 120px 1fr 24px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="/citro-logo-dark.png" alt="Citro" height="32"></a>
+  <a href="/plans.html" class="nav-cta">Plans from $29</a>
+</nav>
+
+<div class="page">
+  <div class="ag-hero">
+    <div class="eyebrow">Citro for Agencies · Founding partner program</div>
+    <h1>Show any local business who AI recommends instead of them.</h1>
+    <p class="intro">In your brand, in about a minute. Citro for Agencies turns AI search into your easiest sales conversation and your most convincing monthly report. We're onboarding 20 founding partner agencies starting in January 2027.</p>
+    <div class="ag-ctas">
+      <a href="#apply" class="verdict-cta">Apply to be a founding partner</a>
+      <a href="/free-check.html" class="secondary">Try a free check on a prospect first →</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Your clients are already asking about AI search</h2>
+    <p>Two-thirds of agencies say clients want help with AI search, but only about one in ten say it brings them new business yet (<a href="https://agencyanalytics.com/blog/agency-benchmarks-2026-ai-search" rel="noopener">AgencyAnalytics, 2026</a>). The gap is the pitch. An owner who sees three competitors recommended by ChatGPT, and their own business missing, doesn't need convincing that it matters.</p>
+  </div>
+
+  <div class="section">
+    <h2>Three jobs, one tool</h2>
+    <div class="jobs">
+      <div class="job"><div class="n">Win</div><h3>Prospect reports in your brand</h3><p>Enter a prospect's website and city. Get a branded report: who ChatGPT, Gemini, Perplexity, Claude and Grok recommend instead, and the sites they read. Run a whole prospect list at once.</p></div>
+      <div class="job"><div class="n">Generate</div><h3>An AI check on your own site</h3><p>Paste one line of code and owners can check their AI visibility on your website. The lead comes to you, not to us.</p></div>
+      <div class="job"><div class="n">Keep</div><h3>Monthly proof for every client</h3><p>Each client is re-checked monthly, with a branded summary you can forward: named in 1 of 6 answers in January, 4 of 6 by March.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>What your prospect sees</h2>
+    <div class="sample">
+      <div class="sample-top"><span class="brand">Your Agency</span><span class="tag">AI visibility report · prepared for Example Plumbing</span></div>
+      <div class="sample-body">
+        <p class="h">When customers in Canton, OH ask AI for a plumber, who gets named?</p>
+        <p class="s">Times each business was named across 6 customer questions on 5 AI assistants</p>
+        <div class="bars">
+          <div class="bar"><span>Competitor A</span><span class="track"><span class="fill" style="width:83%;display:block"></span></span><span>5</span></div>
+          <div class="bar"><span>Competitor B</span><span class="track"><span class="fill" style="width:67%;display:block"></span></span><span>4</span></div>
+          <div class="bar"><span>Competitor C</span><span class="track"><span class="fill" style="width:33%;display:block"></span></span><span>2</span></div>
+          <div class="bar you"><span>Example Plumbing</span><span class="track"><span class="fill" style="width:3%;display:block"></span></span><span>0</span></div>
+        </div>
+      </div>
+      <div class="sample-note">Illustration of the report layout. Real reports name the actual businesses AI recommended and list the sites each answer cited.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Why agencies pick Citro over the free AI scores</h2>
+    <ul>
+      <li><strong>Five assistants, checked live.</strong> ChatGPT, Perplexity, Gemini, Claude and Grok on every report, with web search on, not two or three.</li>
+      <li><strong>Questions a real customer asks.</strong> Written for the trade and the city, so the result is credible to the owner.</li>
+      <li><strong>Who won, and why.</strong> The businesses named instead and the sites each answer read: your to-do list for the engagement.</li>
+      <li><strong>A plan you can sell.</strong> Every full audit ends in a 90-day plan you can paste into a proposal.</li>
+      <li><strong>Works with your stack.</strong> Any CRM, any website builder.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Pricing</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plan</th><th>Price</th><th>Clients monitored</th><th>Prospect reports a month</th><th>Branding</th></tr></thead>
+        <tbody>
+          <tr><td>Agency</td><td>$149/mo</td><td>10</td><td>50</td><td>Your logo, small “Powered by Citro”</td></tr>
+          <tr><td><strong>Agency Pro</strong></td><td class="highlight-col"><strong>$299/mo</strong><br>Founding partners: 30 days free, then $149/mo locked for 12 months</td><td class="highlight-col">30</td><td class="highlight-col">150</td><td class="highlight-col">Full white-label, your colors, lead webhook</td></tr>
+          <tr><td>Agency Scale</td><td>$499/mo</td><td>75</td><td>400</td><td>Everything in Pro, priority support</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="price-note">Billed monthly, cancel anytime. 14-day trial on every plan. Founding partner pricing is limited to the first 20 agencies accepted. Partners also earn 20% recurring commission on customers they refer.</p>
+  </div>
+
+  <div class="section">
+    <h2>What's ready, and when</h2>
+    <ul class="avail">
+      <li><strong>Available now</strong> Full five-assistant audits for up to 10 client brands, with competitors, sources and a 90-day plan</li>
+      <li><strong>January 2027</strong> Your logo on reports, bulk prospect runs</li>
+      <li><strong>February 2027</strong> The embeddable check for your site, monthly client summaries, self-serve agency billing</li>
+    </ul>
+    <p>Founding partners get each piece as it ships and help decide what comes next.</p>
+  </div>
+
+  <div class="section" id="apply">
+    <h2>Apply to be a founding partner</h2>
+    <form class="apply" id="apply-form" novalidate>
+      <div class="row">
+        <div><label for="a-name">Your name</label><input id="a-name" autocomplete="name" required /></div>
+        <div><label for="a-email">Work email</label><input id="a-email" type="email" autocomplete="email" required /></div>
+      </div>
+      <div class="row">
+        <div><label for="a-agency">Agency name</label><input id="a-agency" autocomplete="organization" required /></div>
+        <div><label for="a-site">Agency website</label><input id="a-site" placeholder="youragency.com" required /></div>
+      </div>
+      <div class="row">
+        <div><label for="a-clients">Local clients you serve today</label>
+          <select id="a-clients"><option value="">Choose one</option><option>1 to 5</option><option>6 to 15</option><option>16 to 40</option><option>More than 40</option></select></div>
+        <div><label for="a-niche">Main industries</label><input id="a-niche" placeholder="e.g. home services, dental" /></div>
+      </div>
+      <label for="a-notes">What would you use Citro for first? (optional)</label>
+      <textarea id="a-notes"></textarea>
+      <div class="hp" aria-hidden="true"><label>Fax <input id="a-fax" tabindex="-1" autocomplete="off" /></label></div>
+      <button type="submit" id="a-submit">Apply</button>
+      <p class="fine">Eric reads every application and replies within one business day. We never share your details. <a href="/privacy.html">Privacy</a></p>
+      <p class="err" id="a-err" hidden></p>
+    </form>
+  </div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var f = $('apply-form');
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('a-err'); err.hidden = true;
+    var d = { name: $('a-name').value.trim(), email: $('a-email').value.trim(), agency: $('a-agency').value.trim(), website: $('a-site').value.trim(), clients: $('a-clients').value, niche: $('a-niche').value.trim(), notes: $('a-notes').value.trim(), fax: $('a-fax').value };
+    var bad = !d.name ? 'Please add your name.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? 'Please enter a valid email.' : !d.agency ? 'Please add your agency name.' : !/\.[a-z]{2,}/i.test(d.website) ? 'Please add your agency website.' : '';
+    if (bad) { err.textContent = bad; err.hidden = false; return; }
+    $('a-submit').disabled = true;
+    fetch('/api/agency-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.j.error || 'Something went wrong.');
+        f.innerHTML = '<p class="ok"><strong>Thanks, ' + d.name.replace(/[<>&]/g, '') + '.</strong> Your application is in. Eric will reply within one business day, usually with three free reports on prospects you choose.</p>';
+        try { if (window.gtag) gtag('event', 'agency_apply'); } catch (e) {}
+      })
+      .catch(function (e) { err.textContent = e.message; err.hidden = false; $('a-submit').disabled = false; });
+  });
+})();
+</script>
+
+
+  <h2>Common questions</h2>
+  <div style="margin-bottom: 56px;">
+    <div class="faq-item">
+      <div class="faq-q">Is it white-label?</div>
+      <div class="faq-a">On Agency Pro and Agency Scale, yes: reports carry your logo, colors and contact details, with no Citro branding. On the Agency plan they carry your logo with a small "Powered by Citro" line.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Does it work with GoHighLevel, WordPress or Webflow?</div>
+      <div class="faq-a">The embeddable check is one line of code, so it works anywhere you can paste HTML, including HighLevel funnels, WordPress and Webflow. Leads arrive by email, in your Citro dashboard and through a webhook you can send to your CRM.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How is this different from the AI visibility in BrightLocal or HighLevel?</div>
+      <div class="faq-a">Those track a set of prompts over time. Citro is built for the sales conversation and the monthly report: it asks the questions a customer in that trade and city would ask, live on ChatGPT, Perplexity, Gemini, Claude and Grok, and shows who was named instead and which sites each answer read, with a 90-day plan you can turn into a proposal.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What does a founding partner commit to?</div>
+      <div class="faq-a">Using Citro with real prospects or clients, a 20-minute feedback call each month for the first three months, and, if it works for you, a short case study. In return you get your first 30 days free, then Agency Pro for $149 a month, locked for 12 months.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you pay referral commission?</div>
+      <div class="faq-a">Yes. Partner agencies earn 20% of what any customer they refer pays, for as long as that customer stays.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Who is behind Citro?</div>
+      <div class="faq-a">Citro is built by RootPartners, a go-to-market consultancy for AI-driven buying. The founder, Eric Dalton, reads every application.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 RootPartners LLC &nbsp;·&nbsp; <a href="/">Home</a> &nbsp;·&nbsp; <a href="/plans.html">Pricing</a> &nbsp;·&nbsp; <a href="/agencies.html">For agencies</a> &nbsp;·&nbsp; <a href="/ai-visibility-audit.html">AI visibility audit</a> &nbsp;·&nbsp; <a href="/how-to-show-up-in-chatgpt.html">How to show up in ChatGPT</a> &nbsp;·&nbsp; <a href="/ai-search-visibility.html">AI visibility tools compared</a> &nbsp;·&nbsp; <a href="/peec-ai-alternatives.html">Peec AI alternatives</a> &nbsp;·&nbsp; <a href="/citro-vs-otterly.html">Citro vs Otterly.AI</a> &nbsp;·&nbsp; <a href="/citro-vs-peec-ai.html">Citro vs Peec AI</a> &nbsp;·&nbsp; <a href="/citro-vs-profound.html">Citro vs Profound</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a></p>
+</footer>
+
+</body>
+</html>

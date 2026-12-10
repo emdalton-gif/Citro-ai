@@ -249,11 +249,11 @@ function gtag(){dataLayer.push(arguments);}
         <div class="field">
           <label>Where are your customers?</label>
           <div class="loc-choice" role="radiogroup">
-            <label><input type="radio" name="loc" value="us" checked /> Anywhere in the US</label>
-            <label><input type="radio" name="loc" value="local" /> A city or state</label>
+            <label><input type="radio" name="loc" value="local" checked /> My city or area</label>
+            <label><input type="radio" name="loc" value="us" /> Anywhere in the US (online business)</label>
           </div>
-          <input type="text" id="location" placeholder="e.g. Grand Rapids, MI" hidden />
-          <span class="hint" id="loc-hint" hidden></span>
+          <input type="text" id="location" placeholder="e.g. Grand Rapids, MI" />
+          <span class="hint" id="loc-hint">A US city and state, or a state.</span>
         </div>
         <div class="field">
           <label for="email">Email for your results</label>
@@ -317,6 +317,7 @@ function gtag(){dataLayer.push(arguments);}
   }
   document.querySelectorAll('input[name="loc"]').forEach(function (r) { r.addEventListener('change', function () { refreshLoc(); if (locMode() === 'local') $('location').focus(); }); });
   $('location').addEventListener('input', refreshLoc);
+  refreshLoc();
 
   // Progress: timed steps while the single request runs.
   var timer = null;
@@ -345,6 +346,7 @@ function gtag(){dataLayer.push(arguments);}
     if (!/\.[a-z]{2,}/i.test(website)) return showError('Please enter your website, for example yourbusiness.com.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError('Please enter a valid email so we can send your results.');
     var location = locMode() === 'local' ? $('location').value.trim() : '';
+    if (locMode() === 'local' && !locLabel(location)) { $('location').focus(); return showError('Enter your city and state, for example Canton, OH, or choose "Anywhere in the US" if you sell online.'); }
     var body = { website: website, email: email, company: $('company').value.trim(), offer: $('offer').value.trim(), location: location, company_fax: $('company_fax').value };
     $('submit').disabled = true;
     $('p-domain').textContent = website.replace(/^https?:\/\//, '').replace(/\/.*$/, '');

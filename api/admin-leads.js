@@ -104,6 +104,13 @@ module.exports = async function handler(req, res) {
 
   const limit = Math.min(500, Math.max(1, parseInt(req.query.limit || '200', 10) || 200));
   try {
+    const appsRes = await upstash(['LRANGE', 'agency:apps', 0, 199]).catch(() => ({}));
+    const days = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+    const usageRows = await Promise.all(days.map(d => upstash(['HGETALL', `usage:${d}`]).then(r => {
+      const a = Array.isArray(r.result) ? r.result : [], o = {};
+      for (let i = 0; i < a.length; i += 2) o[a[i]] = Number(a[i + 1]) || 0;
+      return { day: d, ...o };
+    }).catch(() => ({ day: d }))));
     const [done, queued] = await Promise.all([
       upstash(['LRANGE', 'fc:leads', 0, limit - 1]),
       upstash(['LRANGE', 'fc:queued', 0, limit - 1]),
@@ -116,6 +123,8 @@ module.exports = async function handler(req, res) {
       queued: parse(queued.result),
       nurture,
       notify: { resend: !!process.env.RESEND_API_KEY, to: !!process.env.LEAD_NOTIFY_EMAIL },
+      usage: usageRows,
+      apps: parse(appsRes.result),
       followups: { postalAddress: !!process.env.NURTURE_POSTAL_ADDRESS, replyTo: !!(process.env.NURTURE_REPLY_TO || process.env.LEAD_NOTIFY_EMAIL) },
     });
   } catch (e) {

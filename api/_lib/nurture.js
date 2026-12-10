@@ -237,7 +237,7 @@ function sendEmail({ to, subject, html, text, unsub }) {
     from: process.env.NURTURE_FROM || 'Citro <audit@getcitro.ai>',
     to: [to], subject, html, text,
     ...(reply ? { reply_to: reply } : {}),
-    headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    ...(unsub ? { headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
   });
   return new Promise(resolve => {
     const req = https.request({ hostname: 'api.resend.com', path: '/emails', method: 'POST', timeout: 10000,

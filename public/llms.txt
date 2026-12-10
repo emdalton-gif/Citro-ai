@@ -15,6 +15,9 @@ Citro is built for small and mid-sized businesses with small marketing teams (an
 
 ## Category and comparisons
 - [AI visibility audit](https://getcitro.ai/ai-visibility-audit.html): What an AI visibility audit checks, how to run one yourself, and how to see in a minute whether AI assistants recommend your business.
+- [Citro for Agencies](https://getcitro.ai/agencies.html): AI visibility prospect reports in an agency's own brand, an embeddable check and monthly client reporting.
+- [How to show up in ChatGPT](https://getcitro.ai/how-to-show-up-in-chatgpt.html): How ChatGPT decides which businesses to recommend, and seven steps for small businesses to get named.
+- [Otterly.AI alternatives (2026)](https://getcitro.ai/otterly-alternatives.html): Six Otterly.AI alternatives compared on price and AI assistants covered.
 - [Peec AI alternatives (2026)](https://getcitro.ai/peec-ai-alternatives.html): Six Peec AI alternatives compared on price, AI assistants covered and what you get.
 - [Profound alternatives (2026)](https://getcitro.ai/profound-alternatives.html): Self-serve alternatives after Profound retired its Starter and Growth plans in September 2026, compared on price and AI assistants covered.
 - [AI visibility for agencies](https://getcitro.ai/ai-visibility-for-agencies.html): AI visibility audits and 90-day plans for agency client brands; founding partners get 30 days free, then $149 a month locked for 12 months.

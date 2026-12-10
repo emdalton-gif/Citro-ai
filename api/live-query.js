@@ -25,6 +25,7 @@
 //   CITRO_MODEL_CHATGPT, CITRO_MODEL_CLAUDE, CITRO_MODEL_GEMINI, CITRO_MODEL_GROK, CITRO_PERPLEXITY_PRESET
 
 const https = require('https');
+const usage = require('./_lib/usage');
 const crypto = require('crypto');
 const { STARTER_PERIOD_MS, STARTER_RUN_WINDOW_MS } = require('./_lib/plan-change');
 
@@ -102,6 +103,7 @@ function httpsPost(hostname, path, headers, body, timeoutMs = CALL_TIMEOUT_MS) {
         let parsed;
         try { parsed = JSON.parse(data); }
         catch { return reject(Object.assign(new Error('Invalid JSON from upstream: ' + data.slice(0, 200)), { status: res.statusCode })); }
+        if (res.statusCode < 300) usage.record(hostname, parsed);
         resolve({ status: res.statusCode, body: parsed });
       });
     });
