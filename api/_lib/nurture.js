@@ -17,6 +17,7 @@
 //   NURTURE_REPLY_TO         optional, default LEAD_NOTIFY_EMAIL
 //   JWT_SECRET               signs unsubscribe links
 
+require('./sandbox');
 const https = require('https');
 const crypto = require('crypto');
 

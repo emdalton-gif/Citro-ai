@@ -2,6 +2,7 @@
 // Saves a completed audit run to the subscriber's history and sends email report.
 // Called by sub-audit.html after the audit completes client-side.
 
+require('./_lib/sandbox');
 const crypto = require('crypto');
 const https = require('https');
 

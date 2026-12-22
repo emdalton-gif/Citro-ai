@@ -2,6 +2,7 @@
 // Founding-partner applications from /agencies. Stores each application in
 // Redis (list agency:apps), alerts LEAD_NOTIFY_EMAIL and confirms to the applicant.
 
+require('./_lib/sandbox');
 const N = require('./_lib/nurture');
 
 const clean = (v, n = 200) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);

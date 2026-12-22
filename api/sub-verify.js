@@ -3,6 +3,7 @@
 // Returns the session metadata (company profile) and Stripe IDs
 // so the confirm page can pre-fill the account creation form.
 
+require('./_lib/sandbox');
 const https = require('https');
 
 function stripeGet(path) {

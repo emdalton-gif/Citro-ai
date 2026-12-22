@@ -1,6 +1,7 @@
 // api/sub-forgot-password.js
 // Generates a time-limited password reset token and emails it to the subscriber.
 
+require('./_lib/sandbox');
 const crypto = require('crypto');
 const https = require('https');
 

@@ -8,6 +8,7 @@
 //     merged, so saved questions, personas and the locked company stay put.
 // Issues a 30-day subscriber session token when the caller proves who they are.
 
+require('./_lib/sandbox');
 const { planFromMeta } = require('./_lib/plan-change');
 const crypto = require('crypto');
 const https  = require('https');

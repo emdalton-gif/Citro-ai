@@ -3,6 +3,7 @@
 // due. Vercel calls cron routes with "Authorization: Bearer $CRON_SECRET" when
 // CRON_SECRET is set, and with a vercel-cron user agent either way.
 
+require('./_lib/sandbox');
 const N = require('./_lib/nurture');
 
 module.exports = async function handler(req, res) {

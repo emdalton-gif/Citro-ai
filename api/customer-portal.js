@@ -1,5 +1,6 @@
 // api/customer-portal.js
 // Creates a Stripe Customer Portal session for the authenticated customer.
+require('./_lib/sandbox');
 const https = require('https');
 const querystring = require('querystring');
 const crypto = require('crypto');

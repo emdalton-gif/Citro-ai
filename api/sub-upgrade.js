@@ -8,6 +8,7 @@
 //          sets the account to Enterprise and turns the business into the
 //          first Enterprise brand with its history.
 
+require('./_lib/sandbox');
 const crypto = require('crypto');
 const https = require('https');
 const querystring = require('querystring');

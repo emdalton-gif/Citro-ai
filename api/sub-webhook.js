@@ -7,6 +7,7 @@
 //   customer.subscription.deleted  → mark canceled
 //   invoice.payment_failed         → mark past_due, send warning email
 
+require('./_lib/sandbox');
 const crypto = require('crypto');
 const https = require('https');
 const { planForPrice, convertProfileToProperty } = require('./_lib/plan-change');

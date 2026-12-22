@@ -19,7 +19,7 @@ function gtag(){dataLayer.push(arguments);}
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9LYVMPB7R3"></script>
-<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-9LYVMPB7R3');</script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}if(!/(^|\.)getcitro\.ai$/.test(location.hostname)){window['ga-disable-G-9LYVMPB7R3']=true;window['ga-disable-AW-18148918651']=true;}gtag('js', new Date());gtag('config', 'G-9LYVMPB7R3');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create Account | Citro</title>
@@ -303,7 +303,7 @@ function gtag(){dataLayer.push(arguments);}
 <!-- LinkedIn Insight Tag (consent-gated) -->
 <script>
 window._ra_li = function() {
-  if (window._li_ok) return;
+  if (window._li_ok || !/(^|\.)getcitro\.ai$/.test(location.hostname)) return;
   window._li_ok = true;
   _linkedin_partner_id = "9137106";
   window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];

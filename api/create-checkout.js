@@ -3,6 +3,7 @@
 // The buyer's order data is stored in session metadata so we can
 // retrieve it after payment to run the audit.
 
+require('./_lib/sandbox');
 const https = require('https');
 const querystring = require('querystring');
 

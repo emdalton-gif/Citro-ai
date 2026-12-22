@@ -10,6 +10,7 @@
 // That page calls /api/trial-activate (reused) to flip status to 'active'
 // and issue a JWT, then walks through company profile setup.
 
+require('./_lib/sandbox');
 const crypto      = require('crypto');
 const https       = require('https');
 const querystring = require('querystring');

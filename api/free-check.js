@@ -17,6 +17,7 @@
 //      UPSTASH_REDIS_REST_URL/TOKEN (limits + lead storage; skipped if absent),
 //      RESEND_API_KEY + LEAD_NOTIFY_EMAIL (optional: email each new lead to you).
 
+require('./_lib/sandbox');
 const https = require('https');
 const crypto = require('crypto');
 const { CALLERS, parseLocation, NEAR_ME_RE, NO_LOCATION_PLATFORMS } = require('./live-query.js');

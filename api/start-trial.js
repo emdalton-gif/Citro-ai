@@ -10,6 +10,7 @@
 // After payment, Stripe redirects to /trial-confirm.html?session_id=...
 // That page calls /api/trial-activate to flip status to 'active' and issue a JWT.
 
+require('./_lib/sandbox');
 const crypto = require('crypto');
 const https  = require('https');
 const querystring = require('querystring');

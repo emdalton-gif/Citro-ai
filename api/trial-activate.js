@@ -5,6 +5,7 @@
 // 3. Updates subscriptionStatus to 'active' and stores Stripe IDs.
 // 4. Issues and returns a 30-day JWT so the confirm page can auto-login.
 
+require('./_lib/sandbox');
 const { planFromMeta } = require('./_lib/plan-change');
 const crypto = require('crypto');
 const https  = require('https');

@@ -3,6 +3,7 @@
 // purchase token that authorizes the buyer to call /api/claude.
 // Also sends a confirmation email via Resend (non-blocking).
 
+require('./_lib/sandbox');
 const https = require('https');
 const crypto = require('crypto');
 
