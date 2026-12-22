@@ -655,7 +655,22 @@
           }),
         }).catch(() => {});
 
-        // Redirect to dashboard — properties and audits are added from there
+        // Make the setup company the first auditable property, so the
+        // dashboard is never empty after checkout.
+        if (token) {
+          await fetch('/api/sub-add-property', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify({
+              name: companyName,
+              website,
+              industry: profile.industry,
+              specific_product: profile.offer,
+              competitors: profile.competitors,
+            }),
+          }).catch(() => {});
+        }
+
         window.location.href = '/sub-dashboard.html';
 
       } catch (err) {
