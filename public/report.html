@@ -85,6 +85,16 @@
 (function () {
   function track(n, p) { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function plain(t) {
+    return String(t || '')
+      .replace(/\(\s*\[[^\]]*\]\([^)]*\)\s*\)/g, '')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]*$/g, '$1')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/[*_`#]+/g, '').replace(/(^|\s)[-\u2022]\s+(?=\S)/g, '$1').replace(/\s*---\s*/g, ' ')
+      .replace(/\s+([.,;:])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  }
+  function compact(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   var params = new URLSearchParams(location.search);
   var id = (params.get('id') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20);
   var agencyView = params.get('a') === '1';
@@ -116,24 +126,31 @@
       if (!arr.length) return '<p class="empty">' + label + '</p>';
       var max = arr[0].n;
       return arr.map(function (x) {
-        var nm = x.name || x.domain, own = kind === 'src' && isOwn(x.domain);
-        return '<div class="row ' + (kind === 'comp' ? 'comp' : '') + (own ? ' own' : '') + '"><span class="n" title="' + esc(nm) + '">' + esc(nm) + (own ? ' (theirs)' : '') + '</span><span class="t"><span class="f" style="width:' + Math.round(x.n / max * 100) + '%"></span></span><span class="c">' + x.n + '</span></div>';
+        var nm = x.name || x.domain, own = kind === 'src' && isOwn(x.domain), cs = kind === 'src' && !own && compSite(x.domain);
+        return '<div class="row ' + (kind === 'comp' ? 'comp' : '') + (own ? ' own' : '') + '"><span class="n" title="' + esc(nm) + '">' + esc(nm) + (own ? ' (theirs)' : cs ? ' (competitor)' : '') + '</span><span class="t"><span class="f" style="width:' + Math.round(x.n / max * 100) + '%"></span></span><span class="c">' + x.n + '</span></div>';
       }).join('');
     };
 
-    var others = src.filter(function (s) { return !isOwn(s.domain); });
+    var compSite = function (dom) {
+      var base = compact(String(dom).replace(/\.[a-z.]+$/i, ''));
+      return comp.some(function (c) {
+        var full = compact(c.name), first = compact(String(c.name).split(/\s+/)[0]);
+        return (first.length >= 5 && base.indexOf(first) === 0) || (full.length >= 5 && full.indexOf(base) === 0 && base.length >= 5);
+      });
+    };
+    var others = src.filter(function (s) { return !isOwn(s.domain) && !compSite(s.domain); });
     var fixes = [];
     fixes.push(!d.ownSiteUsed
       ? { h: 'Make the website quotable', p: 'Neither assistant used ' + who + '\u2019s own site as a source. Key pages should say plainly what the business does, where it works, who it serves and what it costs, in sentences an assistant can lift directly.' }
       : { h: 'Build on the pages AI already reads', p: 'The site was used in ' + d.ownSiteUsed + ' answer' + (d.ownSiteUsed === 1 ? '' : 's') + ' but didn\u2019t lead to a recommendation. Add direct answers to the questions below so the assistants name the business, not just read it.' });
-    if (others.length) fixes.push({ h: 'Get listed and reviewed where the answers come from', p: 'These answers leaned on ' + others.slice(0, 3).map(function (s) { return s.domain; }).join(', ') + '. A complete, current profile with recent reviews on those sites is the most direct way into the answer.' });
+    if (others.length) fixes.push({ h: 'Get listed and reviewed where the answers come from', p: 'Besides competitors\u2019 own websites, these answers drew on ' + others.slice(0, 3).map(function (s) { return s.domain; }).join(', ') + '. Showing up on these sources, with complete listings, recent reviews and real mentions in local discussions, is the most direct way into the answer.' });
     if (comp.length) fixes.push({ h: 'Close the gap with ' + comp[0].name, p: comp[0].name + ' was named ' + comp[0].n + ' time' + (comp[0].n === 1 ? '' : 's') + '. Compare its listings, reviews and service pages with ' + who + '\u2019s and match or beat each one.' });
     else fixes.push({ h: 'Claim the open spot', p: 'No business is winning these questions yet. A clear service page for each question below gives the assistants something specific to recommend.' });
 
     var qs = (d.questions || []).map(function (q) {
       return '<div class="q"><h3>\u201c' + esc(q.question) + '\u201d</h3>' + q.results.map(function (a) {
         if (!a.ok) return '<div class="ans"><span class="plat">' + esc(a.platform) + '</span><p>No answer in time; not counted.</p></div>';
-        return '<div class="ans"><span class="plat">' + esc(a.platform) + '<span class="tag ' + (a.named ? 'yes">Named' : 'no">Not named') + '</span></span><div><p>\u201c' + esc(a.excerpt) + (a.excerpt.length >= 420 ? '\u2026' : '') + '\u201d</p>' +
+        return '<div class="ans"><span class="plat">' + esc(a.platform) + '<span class="tag ' + (a.named ? 'yes">Named' : 'no">Not named') + '</span></span><div><p>\u201c' + esc(plain(a.excerpt)) + (a.excerpt.length >= 420 ? '\u2026' : '') + '\u201d</p>' +
           (a.sources && a.sources.length ? '<p class="src">Sources: ' + a.sources.map(esc).join(', ') + '</p>' : '') + '</div></div>';
       }).join('') + '</div>';
     }).join('');
