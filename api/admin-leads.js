@@ -105,6 +105,12 @@ module.exports = async function handler(req, res) {
   const limit = Math.min(500, Math.max(1, parseInt(req.query.limit || '200', 10) || 200));
   try {
     const appsRes = await upstash(['LRANGE', 'agency:apps', 0, 199]).catch(() => ({}));
+    const agRes = await upstash(['LRANGE', 'ag:reports', 0, 199]).catch(() => ({}));
+    const agReports = await Promise.all(parse(agRes.result).map(r => upstash(['HGETALL', `ag:views:${r.id}`]).then(v => {
+      const arr = Array.isArray(v.result) ? v.result : []; const views = {};
+      for (let i = 0; i < arr.length; i += 2) views[arr[i]] = Number(arr[i + 1]) || 0;
+      return { ...r, agencyViews: views.agency || 0, prospectViews: views.prospect || 0 };
+    }).catch(() => r)));
     const days = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
     const usageRows = await Promise.all(days.map(d => upstash(['HGETALL', `usage:${d}`]).then(r => {
       const a = Array.isArray(r.result) ? r.result : [], o = {};
@@ -125,6 +131,7 @@ module.exports = async function handler(req, res) {
       notify: { resend: !!process.env.RESEND_API_KEY, to: !!process.env.LEAD_NOTIFY_EMAIL },
       usage: usageRows,
       apps: parse(appsRes.result),
+      agReports,
       followups: { postalAddress: !!process.env.NURTURE_POSTAL_ADDRESS, replyTo: !!(process.env.NURTURE_REPLY_TO || process.env.LEAD_NOTIFY_EMAIL) },
     });
   } catch (e) {

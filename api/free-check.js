@@ -170,11 +170,12 @@ const WEIGHTS = { high: 1, medium: 0.5, low: 0.25, none: 0 };
 function notifyLead(lead) {
   const key = process.env.RESEND_API_KEY, to = process.env.LEAD_NOTIFY_EMAIL;
   if (!key || !to) return Promise.resolve();
-  const html = `<p><b>New free check:</b> ${lead.company} (${lead.domain})</p>
+  const e = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const html = (lead.agency ? `<p><b>Agency branded report by ${e(lead.agency)}</b> (${e(lead.email)}). Report: https://getcitro.ai/report.html?id=${e(lead.id)}</p>` : '') + `<p><b>New free check:</b> ${lead.company} (${lead.domain})</p>
 <p>Email: ${lead.email}<br>Location: ${lead.location || 'All of the US'}<br>Category: ${lead.category || ''}</p>
 <p>Named in ${lead.named} of ${lead.answered} answers. Score ${lead.score}%.</p>
 <p>Top competitors: ${(lead.competitors || []).join(', ') || 'none'}</p>`;
-  const payload = JSON.stringify({ from: 'Citro <audit@getcitro.ai>', to: [to], subject: `Free check: ${lead.company} (${lead.score}%)`, html });
+  const payload = JSON.stringify({ from: 'Citro <audit@getcitro.ai>', to: [to], subject: lead.agency ? `Agency report: ${lead.agency} ran ${lead.company} (${lead.score}%)` : `Free check: ${lead.company} (${lead.score}%)`, html });
   return new Promise(resolve => {
     const req = https.request({ hostname: 'api.resend.com', path: '/emails', method: 'POST', timeout: 8000,
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) } }, r => {
@@ -254,6 +255,10 @@ module.exports = async function handler(req, res) {
       const r = await upstash(['GET', `fc:result:${id}`]);
       if (!r?.result) { res.status(404).json({ ok: false }); return; }
       const { email, ...pub } = JSON.parse(r.result);
+      // Agency reports: count opens of the share link (activation signal).
+      if (pub.kind === 'agency' && (req.query?.view === 'prospect' || req.query?.view === 'agency')) {
+        try { await upstash(['HINCRBY', `ag:views:${id}`, req.query.view, 1]); await upstash(['EXPIRE', `ag:views:${id}`, 60 * 60 * 24 * 90]); } catch {}
+      }
       res.status(200).json(pub);
     } catch { res.status(404).json({ ok: false }); }
     return;
@@ -272,6 +277,27 @@ module.exports = async function handler(req, res) {
   const locText = clean(b.location, 80);
   const loc = locText ? parseLocation(locText) : parseLocation('');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+
+  // Agency mode: a branded prospect report. The email is the agency's, not the prospect's.
+  let brand = null;
+  if (b.agency && typeof b.agency === 'object') {
+    const name = clean(b.agency.name, 60);
+    if (!name) { res.status(400).json({ ok: false, message: 'Please enter your agency name.' }); return; }
+    const color = /^#[0-9a-fA-F]{6}$/.test(String(b.agency.color || '')) ? b.agency.color : '#07202B';
+    let logo = '';
+    try { const u = new URL(String(b.agency.logo || '')); if (u.protocol === 'https:') logo = u.href.slice(0, 400); } catch {}
+    brand = { name, color, logo };
+    if (upstashOn()) {
+      try {
+        const paid = await upstash(['GET', `ag:paid:${email}`]);
+        const used = await upstash(['GET', `ag:free:${email}`]);
+        if (!paid?.result && used?.result) {
+          res.status(200).json({ ok: false, reason: 'agency_limit', message: 'Your free branded report is used. Start the agency plan to run reports for every prospect and client.' });
+          return;
+        }
+      } catch { /* never block on a limiter error */ }
+    }
+  }
 
   if (upstashOn()) {
     try {
@@ -342,9 +368,21 @@ module.exports = async function handler(req, res) {
           : { platform: a.platform, ok: false }),
       })),
       createdAt: Date.now(),
+      ...(brand ? { kind: 'agency', brand } : {}),
     };
 
-    if (upstashOn()) {
+    if (upstashOn() && brand) {
+      const rec = { email, agency: brand.name, domain, company: w.company, location: locText, score, named, answered: answered.length, ts: result.createdAt, id: result.id, source: 'agency-report' };
+      try {
+        await Promise.all([
+          upstash(['SET', `fc:result:${result.id}`, JSON.stringify({ ...result, email }), 'EX', 60 * 60 * 24 * 90]),
+          upstash(['SET', `ag:free:${email}`, result.id, 'EX', 60 * 60 * 24 * 365]),
+          upstash(['LPUSH', 'ag:reports', JSON.stringify(rec)]),
+          upstash(['LTRIM', 'ag:reports', 0, 999]),
+        ]);
+      } catch {}
+      await notifyLead({ ...rec, competitors: competitors.map(c => c.name) }).catch(() => {});
+    } else if (upstashOn()) {
       const lead = { email, domain, company: w.company, category: w.category, location: locText, score, named, answered: answered.length,
                      competitors: competitors.map(c => c.name), ts: result.createdAt, id: result.id, source: 'free-check' };
       try {

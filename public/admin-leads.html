@@ -37,6 +37,7 @@
   <h1>Free-check leads</h1>
   <p class="sub">Everyone who finished a free check, newest first. Kept for 90 days.</p>
   <div id="notify"></div>
+  <div class="note" id="agr"><strong>Agency branded reports</strong><div id="agr-body" class="sub" style="margin-top:10px">Loading…</div></div>
   <div class="note" id="apps"><strong>Founding partner applications</strong><div id="apps-body" class="sub" style="margin-top:10px">Loading…</div></div>
   <details class="note" id="usage"><summary><strong>AI usage, last 14 days</strong> (calls, tokens in and out, web searches, by provider)</summary><div id="usage-body" class="sub" style="margin-top:10px">Loading…</div></details>
   <div class="note" id="fu">
@@ -107,6 +108,13 @@
           return '<tr><td>' + esc(when(a.ts)) + '</td><td><a href="mailto:' + esc(a.email) + '">' + esc(a.name) + '</a></td><td><a href="https://' + esc(a.website) + '" target="_blank" rel="noopener">' + esc(a.agency) + '</a></td><td>' + esc(a.clients) + '</td><td>' + esc(a.niche) + '</td><td>' + esc(a.notes) + '</td></tr>';
         }).join('') + '</tbody></table>';
       })(d.apps);
+      (function (rs) {
+        var el = document.getElementById('agr-body');
+        if (!rs || !rs.length) { el.textContent = 'None yet. Reports from getcitro.ai/agency-report.html appear here.'; return; }
+        el.innerHTML = '<table><thead><tr><th>When</th><th>Agency</th><th>Prospect</th><th>Score</th><th>Agency opens</th><th>Prospect opens</th></tr></thead><tbody>' + rs.map(function (r) {
+          return '<tr><td>' + esc(when(r.ts)) + '</td><td><a href="mailto:' + esc(r.email) + '">' + esc(r.agency) + '</a></td><td><a href="/report.html?admin=1&id=' + esc(r.id) + '" target="_blank" rel="noopener">' + esc(r.company || r.domain) + '</a></td><td>' + esc(r.score) + '%</td><td>' + esc(r.agencyViews || 0) + '</td><td>' + esc(r.prospectViews || 0) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      })(d.agReports);
       (function (u) {
         var provs = ['openai', 'gemini', 'anthropic', 'perplexity', 'xai'];
         var rows = (u || []).filter(function (r) { return Object.keys(r).length > 1; });
